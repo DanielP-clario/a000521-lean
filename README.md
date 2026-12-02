@@ -116,6 +116,18 @@ the Lean proof here uses the differential identities instead.
 Both theorems are included in `lake build` and audited by `#print axioms`.
 The eventual linear lower bound for `p = 2` in part (2) is not proved here.
 
+## Parity reduction: MathOverflow 257886, part (2)
+
+[A000521Mod2Reduction.lean](A000521Mod2Reduction.lean) gives an exact relation:
+for x ≥ -1, `coefficientCount 2 x` equals the count of odd three-coloured
+partition coefficients through ⌊(x + 1)/8⌋. The theorem
+`linear_lower_bound_iff_colored_partitions` proves that the proposed eventual
+linear bound is equivalent to such a bound for the partition coefficients;
+`coloredPartitions_map` identifies the counting series with the reduction
+of the integral three-coloured partition series. This does not prove either
+linear bound. The module is included in `lake build` and audits its theorems
+with `#print axioms`.
+
 ## Scope
 
 This proves the decreasing-ratio part of [OEIS A000521](https://oeis.org/A000521). The perfect-power formalizations cover odd eighth-power indices, prime indices congruent to 2 or 3 modulo 5, and indices of the form `2^(4t+1)`. Zhi-Wei Sun's conjecture that none of the coefficients `cₙ` for `n ≥ 0` is a perfect power remains open in general. The combined [Left to Solve problem](https://lefttosolve.com/p/oeis-a000521) is not claimed as solved, and this result does not assert H2 as stated in [PR #117438](https://github.com/lefttosolve2/open-math-agents/pull/117438).

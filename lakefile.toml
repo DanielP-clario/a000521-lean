@@ -1,5 +1,5 @@
 name = "a000521_lean"
-defaultTargets = ["A000521", "E4Bridge", "A000521FourSquaresConclude", "A000521KolbergMod25", "A000521InfinitelyManyMod7", "A000521InfinitelyManyMod13", "A000521MO257886"]
+defaultTargets = ["A000521", "E4Bridge", "A000521FourSquaresConclude", "A000521KolbergMod25", "A000521InfinitelyManyMod7", "A000521InfinitelyManyMod13", "A000521MO257886", "A000521Mod2Reduction"]
 
 [leanOptions]
 warningAsError = true
@@ -44,3 +44,6 @@ name = "A000521AllPrimes"
 
 [[lean_lib]]
 name = "A000521MO257886"
+
+[[lean_lib]]
+name = "A000521Mod2Reduction"
