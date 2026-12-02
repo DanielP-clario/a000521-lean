@@ -79,8 +79,7 @@ The proof modulo 7 uses arbitrarily long zero blocks in the discriminant
 series and a backwards recurrence. The proof modulo 13 uses the
 weight-12 Eisenstein identity, [formal logarithmic differentiation](A000521EulerLogDerivative.lean)
 and a [finite-state recurrence](A000521Periodic.lean) for the divisor-sum series.
-Neither result assumes any unproved congruence. These modules do not prove
-the all-prime statement or the proposed density bound.
+Neither result assumes any unproved congruence. These files retain the independent proofs for 7 and 13; the next section gives a separate proof for all primes.
 
 The repository pins Lean and Mathlib in `lean-toolchain` and the Lake files.
 From the repository root, run:
@@ -93,6 +92,29 @@ lake build
 The build checks both new modules and the earlier standalone proofs, with
 Lean warnings treated as errors. The new files include `#print axioms`
 audits for both infinitude theorems.
+
+## All primes: MathOverflow 257886, part (1)
+
+For every prime `p`, infinitely many coefficients `c(n)` are nonzero modulo
+`p`. The two formal statements are:
+
+- [A000521AllPrimes.lean](A000521AllPrimes.lean):
+  `A000521AllPrimes.infinitely_many_coefficients_not_dvd_prime`.
+- [A000521MO257886.lean](A000521MO257886.lean):
+  `OMA.S_mo_257886.all_prime_counts_tendsto`, the first conjunct of the proposed
+  [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/a2d5f43c7241c411dc45072417560c1a677d9f1f/statements/mo-257886.lean).
+  Its counting-series definitions are reproduced from PR #155861 (credit:
+  @neoKMS0); the local module contains no placeholder for the full conjecture.
+
+The cases 2 and 3 use triangular and pentagonal series. For primes at least
+5, Ramanujan's differential identities force eventual periodicity of the
+divisor-sum sequence if only finitely many coefficients of `qj` are nonzero.
+Prime-power divisor sums contradict that periodicity. The all-prime result
+is known from [Voloch's transcendence theorem](https://www.math.canterbury.ac.nz/~f.voloch/Pdfs/trans.pdf);
+the Lean proof here uses the differential identities instead.
+
+Both theorems are included in `lake build` and audited by `#print axioms`.
+The eventual linear lower bound for `p = 2` in part (2) is not proved here.
 
 ## Scope
 

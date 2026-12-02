@@ -1,5 +1,5 @@
 name = "a000521_lean"
-defaultTargets = ["A000521", "E4Bridge", "A000521FourSquaresConclude", "A000521KolbergMod25", "A000521InfinitelyManyMod7", "A000521InfinitelyManyMod13"]
+defaultTargets = ["A000521", "E4Bridge", "A000521FourSquaresConclude", "A000521KolbergMod25", "A000521InfinitelyManyMod7", "A000521InfinitelyManyMod13", "A000521MO257886"]
 
 [leanOptions]
 warningAsError = true
@@ -32,3 +32,15 @@ name = "A000521EulerLogDerivative"
 
 [[lean_lib]]
 name = "A000521Periodic"
+
+[[lean_lib]]
+name = "A000521Ramanujan"
+
+[[lean_lib]]
+name = "A000521SmallPrimeCases"
+
+[[lean_lib]]
+name = "A000521AllPrimes"
+
+[[lean_lib]]
+name = "A000521MO257886"
