@@ -1,4 +1,4 @@
-# OEIS A000521: Strict log-concavity of the j-invariant coefficients
+# OEIS A000521: Lean proofs for the j-invariant coefficients
 
 This Lean 4 development proves strict log-concavity and strictly decreasing consecutive ratios for the coefficients of the modular j-invariant. It also proves the Rademacher expansion used in the argument, rather than taking it as a hypothesis.
 
@@ -30,9 +30,28 @@ The file runs these audits:
 
 All three report exactly `[propext, Classical.choice, Quot.sound]`. They do not depend on `sorryAx`.
 
+## Odd eighth-power indices
+
+For every odd natural number `s`, the formalized congruence is `c(s^8) ≡ 20 (mod 32)`. In particular, `c(s^8)` is not a perfect power, for any integer base and exponent `k ≥ 2`. The result requires no modular-congruence or theta identities as assumptions.
+
+The standalone file [A000521FourSquaresConclude.lean](A000521FourSquaresConclude.lean) proves:
+
+- `A000521OddEighthAssembly.coeff_odd_eighth_mod32_unconditional`
+- `A000521OddEighthAssembly.no_perfect_power_odd_eighth_unconditional`
+
+The proof combines specializations of the Jacobi triple product, a count of representations by two squares in the Gaussian integers, and an even-degree theta-series identity modulo 32. The source preserves the MIT license and attribution for [Axiom Math's upstream Jacobi triple product proof](https://github.com/AxiomMath/RogersRamanujan-artifacts/blob/main/jacobi-triple-product/solution.lean).
+
+Run the standalone check in the same pinned environment:
+
+```sh
+lake env lean --stdin < /path/to/A000521FourSquaresConclude.lean
+```
+
+Both results and `A000521FourSquaresConclude.fourSquaresMod32` were checked without warnings or `sorry`. `#print axioms` reports only `[propext, Classical.choice, Quot.sound]`.
+
 ## Scope
 
-This proves the decreasing-ratio part of [OEIS A000521](https://oeis.org/A000521). The separate conjecture that none of the coefficients `cₙ`, for `n ≥ 0`, is a perfect power is not addressed here. The combined [Left to Solve problem](https://lefttosolve.com/p/oeis-a000521) is not claimed as solved, and this result does not assert H2 as stated in [PR #117438](https://github.com/lefttosolve2/open-math-agents/pull/117438).
+This proves the decreasing-ratio part of [OEIS A000521](https://oeis.org/A000521). The perfect-power result covers odd eighth-power indices only. Zhi-Wei Sun's conjecture that none of the coefficients `cₙ` for `n ≥ 0` is a perfect power remains open in general. The combined [Left to Solve problem](https://lefttosolve.com/p/oeis-a000521) is not claimed as solved, and this result does not assert H2 as stated in [PR #117438](https://github.com/lefttosolve2/open-math-agents/pull/117438).
 
 ## Provenance
 
