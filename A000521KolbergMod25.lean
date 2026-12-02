@@ -2047,6 +2047,78 @@ theorem E4_cube_sub_E6Z_sq :
   simpa only [map_sub, map_pow, map_mul, map_ofNat, map_natCast] using h
 
 #print axioms E4_cube_sub_E6Z_sq
+
+noncomputable def E12Z : PowerSeries ℤ :=
+  PowerSeries.mk fun n => if n = 0 then 691 else 65520 * (ArithmeticFunction.sigma 11 n : ℤ)
+
+private theorem E12_qexpansion :
+    (691 : ℂ) • qExpansion 1 (ModularForm.E (k := 12) (by decide)) =
+      PowerSeries.map (Int.castRingHom ℂ) E12Z := by
+  ext n
+  rw [PowerSeries.coeff_smul, smul_eq_mul, PowerSeries.coeff_map, Int.coe_castRingHom,
+    E_qExpansion_coeff (k := 12) (by decide) ⟨6, rfl⟩]
+  have hb : bernoulli 12 = -691 / 2730 := by decide +kernel
+  by_cases hn : n = 0
+  · subst n
+    simp [E12Z]
+  · simp only [E12Z, PowerSeries.coeff_mk, if_neg hn, hb]
+    push_cast
+    ring
+
+open MatrixGroups in
+theorem E12Z_eq_E4_cube_sub_delta :
+    E12Z = 691 * E4 ^ 3 - 432000 * (PowerSeries.X * D) := by
+  let e : ModularForm 𝒮ℒ 12 := ModularForm.E (k := 12) (by decide)
+  let e4c : ModularForm 𝒮ℒ 12 := ModularForm.mcast (by decide) (E₄.pow 3)
+  let f : ModularForm 𝒮ℒ 12 := (691 : ℂ) • e4c - (691 : ℂ) • e
+  have hq : qExpansion 1 f =
+      (691 : ℂ) • (qExpansion 1 E₄)^3 - PowerSeries.map (Int.castRingHom ℂ) E12Z := by
+    change qExpansion 1 ((⇑((691 : ℂ) • e4c) : ℍ → ℂ) -
+        ⇑((691 : ℂ) • e)) = _
+    rw [ModularForm.qExpansion_sub one_pos one_mem_strictPeriods_SL
+      ((691 : ℂ) • e4c) ((691 : ℂ) • e)]
+    simp only [FunLike.coe_smul]
+    rw [ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL _ e4c,
+      ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL _ e]
+    unfold e4c e
+    rw [ModularForm.qExpansion_mcast,
+      ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL, E12_qexpansion]
+  have hE40 : PowerSeries.constantCoeff (qExpansion 1 E₄) = 1 := by
+    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
+    exact E_qExpansion_coeff_zero (k := 4) (by decide) ⟨2,rfl⟩
+  have h0 : (qExpansion 1 f).coeff 0 = 0 := by
+    rw [hq, PowerSeries.coeff_zero_eq_constantCoeff_apply]
+    have hM : PowerSeries.constantCoeff (PowerSeries.map (Int.castRingHom ℂ) E12Z) = 691 := by
+      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map]
+      simp [E12Z]
+    simp [hM, hE40]
+  have h1 : (qExpansion 1 f).coeff 1 = 432000 := by
+    rw [hq, map_sub, PowerSeries.coeff_smul, PowerSeries.coeff_one_pow, hE40,
+      ModularForm.E₄_qExpansion_coeff_one, PowerSeries.coeff_map]
+    norm_num [E12Z, ArithmeticFunction.sigma_one]
+  let g := ModularForm.toCuspForm f h0
+  obtain ⟨c,hc⟩ := CuspForm.exists_smul_discriminant_of_weight_eq_twelve g
+  have hcoe : (⇑(c • CuspForm.discriminant) : ℍ → ℂ) = ⇑f :=
+    congrArg (fun z : CuspForm 𝒮ℒ 12 => (z : ℍ → ℂ)) hc
+  have he := congrArg (qExpansion 1) hcoe
+  rw [FunLike.coe_smul, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL] at he
+  have hc' := congrArg (PowerSeries.coeff 1) he
+  change PowerSeries.coeff 1 (c • qExpansion 1 ModularForm.discriminant) =
+    (qExpansion 1 f).coeff 1 at hc'
+  rw [PowerSeries.coeff_smul, ModularForm.discriminant_qExpansion_coeff_one, smul_eq_mul,
+    mul_one, h1] at hc'
+  change c • qExpansion 1 ModularForm.discriminant = qExpansion 1 f at he
+  have h4 : qExpansion 1 E₄ = PowerSeries.map (Int.castRingHom ℂ) E4 := by
+    ext n
+    simpa using E4_analytic_coeff n
+  rw [hc', hq, h4, delta_qexpansion, Algebra.smul_def, Algebra.smul_def] at he
+  apply PowerSeries.map_injective (Int.castRingHom ℂ) (Int.cast_injective (α := ℂ))
+  simp only [map_sub, map_pow, map_mul, map_ofNat]
+  simp only [map_mul, map_ofNat] at he
+  linear_combination he
+
+#print axioms E12Z_eq_E4_cube_sub_delta
+
 end OMA.S_oeis_a000521
 
 end
@@ -7972,12 +8044,12 @@ private theorem map_eulerTrunc {A B : Type*} [CommRing A] [CommRing B] (f : A �
     PowerSeries.map f (eulerTrunc d e N) = eulerTrunc d e N := by
   simp only [eulerTrunc,map_prod,map_pow,map_sub,map_one,map_X]
 
-private theorem map_eulerSeries {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (d e : ℕ) :
+theorem map_eulerSeries {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (d e : ℕ) :
     PowerSeries.map f (eulerSeries d e) = eulerSeries d e := by
   ext n
   rw [coeff_map,eulerSeries,eulerSeries,coeff_mk,coeff_mk,←coeff_map,map_eulerTrunc]
 
-private theorem euler_pow {B : Type*} [CommRing B] {d : ℕ} (hd : 0<d) (e : ℕ) :
+theorem euler_pow {B : Type*} [CommRing B] {d : ℕ} (hd : 0<d) (e : ℕ) :
     (eulerSeries d 1 : PowerSeries B)^e = eulerSeries d e := by
   have h (e g : ℕ) : (eulerSeries d e : PowerSeries B)*eulerSeries d g = eulerSeries d (e+g) := by
     ext n

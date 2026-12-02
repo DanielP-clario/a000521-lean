@@ -67,6 +67,33 @@ lake env lean --stdin < /path/to/A000521KolbergMod25.lean
 
 The replay was checked with Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, with no warnings or `sorry`. The axiom audits for the three new theorems report exactly `[propext, Classical.choice, Quot.sound]`.
 
+## Infinitely many coefficients nonzero modulo 7 and 13
+
+These are two cases of [MathOverflow 257886, part 1](https://mathoverflow.net/questions/257886).
+For each of `p = 7` and `p = 13`, Lean proves that infinitely many `n ≥ 0` satisfy `p ∤ c(n)`:
+
+- [A000521InfinitelyManyMod7.lean](A000521InfinitelyManyMod7.lean): `A000521Mod7.infinitely_many_coefficients_not_dvd_seven`.
+- [A000521InfinitelyManyMod13.lean](A000521InfinitelyManyMod13.lean): `A000521Mod13.infinitely_many_coefficients_not_dvd_thirteen`.
+
+The proof modulo 7 uses arbitrarily long zero blocks in the discriminant
+series and a backwards recurrence. The proof modulo 13 uses the
+weight-12 Eisenstein identity, [formal logarithmic differentiation](A000521EulerLogDerivative.lean)
+and a [finite-state recurrence](A000521Periodic.lean) for the divisor-sum series.
+Neither result assumes any unproved congruence. These modules do not prove
+the all-prime statement or the proposed density bound.
+
+The repository pins Lean and Mathlib in `lean-toolchain` and the Lake files.
+From the repository root, run:
+
+```sh
+lake exe cache get
+lake build
+```
+
+The build checks both new modules and the earlier standalone proofs, with
+Lean warnings treated as errors. The new files include `#print axioms`
+audits for both infinitude theorems.
+
 ## Scope
 
 This proves the decreasing-ratio part of [OEIS A000521](https://oeis.org/A000521). The perfect-power formalizations cover odd eighth-power indices, prime indices congruent to 2 or 3 modulo 5, and indices of the form `2^(4t+1)`. Zhi-Wei Sun's conjecture that none of the coefficients `cₙ` for `n ≥ 0` is a perfect power remains open in general. The combined [Left to Solve problem](https://lefttosolve.com/p/oeis-a000521) is not claimed as solved, and this result does not assert H2 as stated in [PR #117438](https://github.com/lefttosolve2/open-math-agents/pull/117438).

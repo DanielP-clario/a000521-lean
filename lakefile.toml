@@ -1,0 +1,34 @@
+name = "a000521_lean"
+defaultTargets = ["A000521", "E4Bridge", "A000521FourSquaresConclude", "A000521KolbergMod25", "A000521InfinitelyManyMod7", "A000521InfinitelyManyMod13"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "A000521"
+
+[[lean_lib]]
+name = "E4Bridge"
+
+[[lean_lib]]
+name = "A000521FourSquaresConclude"
+
+[[lean_lib]]
+name = "A000521KolbergMod25"
+
+[[lean_lib]]
+name = "A000521InfinitelyManyMod7"
+
+[[lean_lib]]
+name = "A000521InfinitelyManyMod13"
+
+[[lean_lib]]
+name = "A000521EulerLogDerivative"
+
+[[lean_lib]]
+name = "A000521Periodic"
