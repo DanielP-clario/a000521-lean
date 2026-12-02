@@ -49,9 +49,27 @@ lake env lean --stdin < /path/to/A000521FourSquaresConclude.lean
 
 Both results and `A000521FourSquaresConclude.fourSquaresMod32` were checked without warnings or `sorry`. `#print axioms` reports only `[propext, Classical.choice, Quot.sound]`.
 
+## Kolberg’s congruence modulo 25
+
+The standalone replay [A000521KolbergMod25.lean](A000521KolbergMod25.lean) checks the following results in Lean 4:
+
+- `OMA.A000521Mod25.kolbergMod25_a000521`: for every `n ≡ 2 or 3 (mod 5)`, `c(n) ≡ 10 n σ₁(n) (mod 25)`, where `σ₁` is the sum of divisors.
+- `OMA.A000521Mod25.no_perfect_power_prime_a000521`: for every prime `p ≡ 2 or 3 (mod 5)`, `c(p)` is not a perfect power. Its residue modulo 25 is respectively 10 or 20.
+- `OMA.A000521Mod25.no_perfect_power_two_pow_a000521`: for every `t ≥ 0`, `c(2^(4t+1))` is not a perfect power. Its residue modulo 25 is 10.
+
+The formalization follows the projection argument in [H.-F. Aas’s proof of Kolberg’s congruence, equation (1.8)](https://www.mscand.dk/article/download/10717/8738/29666#page=1). It establishes the Euler-product congruence and the coefficient comparison over `ZMod 5`, rather than using the classical congruence as a hypothesis. The replay includes its dependencies so it can be checked as one file; the existing proof files are unchanged.
+
+Run in the same pinned environment:
+
+```sh
+lake env lean --stdin < /path/to/A000521KolbergMod25.lean
+```
+
+The replay was checked with Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, with no warnings or `sorry`. The axiom audits for the three new theorems report exactly `[propext, Classical.choice, Quot.sound]`.
+
 ## Scope
 
-This proves the decreasing-ratio part of [OEIS A000521](https://oeis.org/A000521). The perfect-power result covers odd eighth-power indices only. Zhi-Wei Sun's conjecture that none of the coefficients `cₙ` for `n ≥ 0` is a perfect power remains open in general. The combined [Left to Solve problem](https://lefttosolve.com/p/oeis-a000521) is not claimed as solved, and this result does not assert H2 as stated in [PR #117438](https://github.com/lefttosolve2/open-math-agents/pull/117438).
+This proves the decreasing-ratio part of [OEIS A000521](https://oeis.org/A000521). The perfect-power formalizations cover odd eighth-power indices, prime indices congruent to 2 or 3 modulo 5, and indices of the form `2^(4t+1)`. Zhi-Wei Sun's conjecture that none of the coefficients `cₙ` for `n ≥ 0` is a perfect power remains open in general. The combined [Left to Solve problem](https://lefttosolve.com/p/oeis-a000521) is not claimed as solved, and this result does not assert H2 as stated in [PR #117438](https://github.com/lefttosolve2/open-math-agents/pull/117438).
 
 ## Provenance
 
